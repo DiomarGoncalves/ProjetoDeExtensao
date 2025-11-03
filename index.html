@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orientação sobre Descarte de Resíduos Eletrônicos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f4f4f4 0%, #e0f7fa 100%);
+            color: #333;
+            line-height: 1.6;
+            word-wrap: break-word; /* Quebra de texto em palavras longas */
+        }
+        header {
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        section {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        section:hover {
+            transform: translateY(-5px);
+        }
+        h2 {
+            color: #4CAF50;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+            font-size: 1.5em; /* Ajustável */
+        }
+        ul, ol {
+            margin-left: 20px;
+        }
+        button {
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: background 0.3s ease;
+            min-height: 44px; /* Acessibilidade para toque */
+        }
+        button:hover {
+            background: linear-gradient(135deg, #45a049 0%, #4CAF50 100%);
+        }
+        .hidden {
+            display: none;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #map {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 8px;
+        }
+        #back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            color: white;
+            border: none;
+            padding: 0; /* Removido padding para controle exato */
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            width: 50px; /* Largura fixa */
+            height: 50px; /* Altura fixa para círculo perfeito */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Sombra leve */
+            transition: all 0.3s ease; /* Transição suave */
+            font-size: 1.2em; /* Ícone maior */
+            display: flex; /* Centraliza o ícone */
+            align-items: center;
+            justify-content: center;
+        }
+        #back-to-top::before {
+            content: "↑"; /* Ícone de seta */
+            display: block;
+            text-align: center;
+        }
+        #back-to-top:hover {
+            transform: scale(1.1); /* Efeito de escala */
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3); /* Sombra maior no hover */
+            background: linear-gradient(135deg, #45a049 0%, #4CAF50 100%);
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #333;
+            color: white;
+        }
+        footer a {
+            color: #4CAF50;
+        }
+
+        /* Responsividade */
+        @media (max-width: 1200px) {
+            section {
+                max-width: 95%; /* Mais espaço em telas grandes */
+            }
+        }
+        @media (max-width: 768px) {
+            header {
+                padding: 30px 15px;
+            }
+            header h1 {
+                font-size: 2em;
+            }
+            section {
+                margin: 20px auto;
+                padding: 20px;
+                max-width: 100%; /* 100% em tablets */
+            }
+            h2 {
+                font-size: 1.3em;
+            }
+            #map {
+                height: 300px;
+            }
+            button {
+                padding: 15px 20px; /* Maior para toque */
+            }
+        }
+        @media (max-width: 480px) {
+            header {
+                padding: 20px 10px;
+            }
+            header h1 {
+                font-size: 1.8em;
+            }
+            section {
+                margin: 15px auto;
+                padding: 15px;
+                border-radius: 8px; /* Menor para mobile */
+            }
+            h2 {
+                font-size: 1.2em;
+            }
+            ul, ol {
+                margin-left: 15px;
+            }
+            #map {
+                height: 250px; /* Menor altura para evitar scroll */
+            }
+            button {
+                width: 100%; /* Botão full-width em mobile */
+                padding: 15px;
+            }
+            #back-to-top {
+                bottom: 10px;
+                right: 10px;
+                width: 44px; /* Menor em mobile, mas circular */
+                height: 44px;
+                font-size: 1em; /* Ícone menor */
+            }
+            footer {
+                padding: 15px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Orientação sobre Descarte de Resíduos Eletrônicos</h1>
+        <p>Descubra como dar o destino certo aos seus aparelhos eletrônicos e contribuir para um futuro mais limpo e sustentável.</p>
+    </header>
+
+    <section id="intro" class="fade-in">
+        <h2>O que são Resíduos Eletrônicos?</h2>
+        <p>Os resíduos eletrônicos, ou e-waste, são equipamentos como celulares, computadores, televisores, pilhas, cabos e outros aparelhos que não usamos mais.<br>
+        Esses itens contêm metais e substâncias tóxicas, como chumbo, mercúrio e cádmio, que podem poluir o solo e a água se forem descartados incorretamente.<br>
+        🌍 Segundo a ONU, o mundo produz cerca de 50 milhões de toneladas de lixo eletrônico por ano — e apenas uma pequena parte é reciclada corretamente.</p>
+    </section>
+
+    <section id="why" class="fade-in">
+        <h2>Por que Descartar Corretamente?</h2>
+        <p>O descarte correto traz benefícios para todos:</p>
+        <ul>
+            <li>🌱 Protege o meio ambiente: evita a contaminação do solo e da água.</li>
+            <li>🔁 Permite a reciclagem de materiais valiosos: como ouro, cobre e alumínio.</li>
+            <li>⚖️ Cumpre a legislação brasileira: conforme a Política Nacional de Resíduos Sólidos (PNRS).</li>
+            <li>❤️ Cuida da saúde pública: reduz o contato com substâncias perigosas.</li>
+        </ul>
+    </section>
+
+    <section id="how" class="fade-in">
+        <h2>Como Descartar Resíduos Eletrônicos?</h2>
+        <p>Veja como você pode contribuir de forma prática:</p>
+        <ol>
+            <li><strong>Separe os aparelônicos:</strong> separe eletrônicos, cabos e baterias.</li>
+            <li><strong>Apague seus dados:</strong> antes de doar ou descartar, limpe as informações pessoais (use programas como DBAN ou as opções de restauração de fábrica).</li>
+            <li><strong>Procure um ponto de coleta:</strong> veja no mapa os locais próximos à sua região.</li>
+            <li><strong>Evite o lixo comum:</strong> nunca jogue aparelhos eletrônicos no lixo doméstico.</li>
+        </ol>
+        <button onclick="toggleSection('tips')">Dicas Práticas</button>
+        <div id="tips" class="hidden">
+            <h3>Dicas Extras</h3>
+            <ul>
+                <li>💡 Se o aparelho ainda funciona, doe para alguém que possa aproveitar.</li>
+                <li>Muitas empresas (como Dell, Samsung e Apple) têm programas de logística reversa.</li>
+                <li>Você também pode buscar o Programa Nacional de Logística Reversa ou os pontos da ABREE (Associação Brasileira de Reciclagem de Eletroeletrônicos).</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="map-section" class="fade-in">
+        <h2>Locais de Descarte Próximos</h2>
+        <p>Explore os pontos de coleta mais próximos e contribua com o descarte responsável dos resíduos eletrônicos em sua cidade.<br>
+        Use o mapa abaixo para encontrar pontos de coleta de e descarte correto de Eletrônicos em Goiás. Marcadores incluem centros em Goiânia, Trindade e Santa Bárbara de Goiás.</p>
+        <iframe id="map" src="https://www.google.com/maps/d/embed?mid=1XgWGdiVM_Bgz--_e6vAYFhBh70frc-Q&usp=sharing" allowfullscreen="" loading="lazy"></iframe>
+        <p><small>Nota: Este mapa personalizado mostra pontos de coleta específicos. Se precisar editar, acesse o link original no Google My Maps.</small></p>
+    </section>
+
+    <section id="faq" class="fade-in">
+        <h2>FAQ - Perguntas Frequentes</h2>
+        <details>
+            <summary>Onde descartar pilhas e baterias antigas?</summary>
+            <p>Leve a pontos de coleta específicos para baterias, pois elas são tóxicas.</p>
+        </details>
+        <details>
+            <summary>Posso vender ou doar meus eletrônicos usados?</summary>
+            <p>Sim, em sites como OLX ou diretamente para lojas, mas certifique-se de limpar os dados.</p>
+        </details>
+    </section>
+
+    <button id="back-to-top" onclick="scrollToTop()"></button>
+
+    <footer>
+        <p>Desenvolvido como parte do projeto de extensão Tecnologia para Todos — promovendo inclusão digital e sustentabilidade.<br>
+        Saiba mais em: <a href="https://www.abree.org.br/" style="color: #4CAF50;">ABREE</a></p>
+    </footer>
+
+    <script>
+        // Toggle seções
+        function toggleSection(id) {
+            const element = document.getElementById(id);
+            element.classList.toggle('hidden');
+        }
+
+        // Animações de fade-in ao rolar
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Botão voltar ao topo
+        window.onscroll = function() {
+            const btn = document.getElementById('back-to-top');
+            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
