@@ -1,399 +1,467 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Geração de Renda com Tecnologia</title>
-  <meta name="description" content="Site de conscientização sobre geração de renda, empreendedorismo e uso da tecnologia para desenvolvimento profissional." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, initial-scale=1.0">
+  <title>Portal de Extensão | Empreendedorismo + Tecnologia</title>
+  <meta name="description" content="Projeto de extensão universitária: Plataforma digital de conscientização sobre geração de renda, empreendedorismo e tecnologia. ODS 8 - Trabalho Decente e Crescimento Econômico." />
   <style>
-    :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --border: #dbe4ee;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-      --radius: 18px;
-      --max: 1100px;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
 
     body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: 'Segoe UI', system-ui, 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+      background: #f5f9ff;
+      color: #0b2b26;
+      line-height: 1.5;
+      scroll-behavior: smooth;
     }
-
-    a { color: inherit; text-decoration: none; }
 
     .container {
-      width: min(100% - 32px, var(--max));
+      max-width: 1200px;
       margin: 0 auto;
+      padding: 0 24px;
     }
 
-    header {
-      background: linear-gradient(135deg, #134e4a, #0f766e);
-      color: #fff;
-      padding: 24px 0 72px;
+    /* header */
+    .hero-section {
+      background: linear-gradient(125deg, #0b3b38 0%, #146b62 100%);
+      color: white;
+      padding: 2rem 0 3.5rem 0;
+      border-bottom-left-radius: 2rem;
+      border-bottom-right-radius: 2rem;
     }
 
     nav {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
     }
 
-    .brand {
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      background: rgba(255,255,255,0.15);
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
     }
 
     .nav-links {
       display: flex;
-      gap: 18px;
+      gap: 1.8rem;
       flex-wrap: wrap;
-      font-size: 0.95rem;
     }
 
-    .hero {
-      padding-top: 56px;
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #ffd966;
+    }
+
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 2rem;
       align-items: center;
     }
 
-    .hero h1 {
-      margin: 0 0 16px;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      line-height: 1.1;
+    .hero-text h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
     }
 
-    .hero p {
-      margin: 0 0 24px;
-      color: rgba(255,255,255,0.9);
-      max-width: 680px;
+    .hero-text p {
       font-size: 1.05rem;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
     }
 
-    .hero-actions {
+    .btn-group {
       display: flex;
-      gap: 12px;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
     .btn {
       display: inline-block;
-      padding: 12px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      transition: 0.2s ease;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
     }
 
     .btn-primary {
-      background: #fff;
-      color: var(--primary-dark);
+      background: #ffd966;
+      color: #0b3b38;
     }
 
-    .btn-primary:hover { transform: translateY(-1px); }
-
-    .btn-secondary {
-      border: 1px solid rgba(255,255,255,0.45);
-      color: #fff;
+    .btn-primary:hover {
+      background: #ffcd3c;
+      transform: translateY(-2px);
     }
 
-    .hero-card {
+    .btn-outline {
+      border: 1px solid white;
+      color: white;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .info-card {
       background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 24px;
-      padding: 24px;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.25);
     }
 
-    .hero-card h3 {
-      margin-top: 0;
-      margin-bottom: 14px;
-      font-size: 1.1rem;
+    .info-card h3 {
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .hero-card ul {
-      padding-left: 18px;
+    .info-card ul {
+      padding-left: 1.2rem;
       margin: 0;
     }
 
-    main {
-      margin-top: -42px;
-      padding-bottom: 48px;
+    .badge-ods {
+      background: #2b7a62;
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
     }
 
-    section {
-      margin-bottom: 24px;
+    /* main sections */
+    .section {
+      margin: 3rem 0;
     }
 
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 28px;
+    .card-branca {
+      background: white;
+      border-radius: 1.75rem;
+      padding: 2rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e2edf2;
     }
 
     .section-title {
-      margin: 0 0 10px;
-      font-size: 1.65rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #0f3b36;
+      border-left: 6px solid #2b7a62;
+      padding-left: 1rem;
     }
 
-    .section-text {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .grid {
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2rem;
     }
 
-    .card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+    .topic-card {
+      background: #fefdf8;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      transition: 0.2s;
+      border: 1px solid #e0edea;
     }
 
-    .card h3 {
-      margin-top: 0;
-      margin-bottom: 10px;
-      font-size: 1.08rem;
+    .topic-card h3 {
+      color: #146b62;
+      margin-bottom: 0.75rem;
     }
 
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.96rem;
+    .steps-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 1.8rem;
     }
 
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 22px;
+    .step-item {
+      flex: 1;
+      background: #f1f9f7;
+      border-radius: 1.2rem;
+      padding: 1.3rem;
+      text-align: center;
+      min-width: 160px;
     }
 
-    .step {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .step span {
+    .step-num {
+      background: #2b7a62;
+      width: 36px;
+      height: 36px;
       display: inline-flex;
-      width: 34px;
-      height: 34px;
       align-items: center;
       justify-content: center;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      margin-bottom: 12px;
+      border-radius: 60px;
+      color: white;
+      font-weight: 800;
+      margin-bottom: 0.8rem;
     }
 
-    .highlight {
-      background: linear-gradient(135deg, #ecfeff, #f0fdf4);
-      border: 1px solid #c7f0eb;
+    .dados-impacto {
+      background: linear-gradient(115deg, #eef6f3 0%, #ffffff 100%);
+      border-radius: 2rem;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
     }
 
-    .topics {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 22px;
+    .dado {
+      text-align: center;
+      flex: 1;
     }
 
-    .topics ul {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
+    .numero {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #0f766e;
     }
 
-    footer {
-      padding: 30px 0 40px;
-      color: var(--muted);
-      font-size: 0.95rem;
+    /* tabela comparativa */
+    .tabela-container {
+      overflow-x: auto;
+      margin: 1.5rem 0;
     }
 
-    @media (max-width: 900px) {
-      .hero,
-      .grid,
-      .steps,
-      .topics {
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 1rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 1rem;
+      border-bottom: 1px solid #d4e2df;
+    }
+
+    th {
+      background-color: #e1f2ef;
+      color: #0b4d45;
+    }
+
+    .footer {
+      background: #0b2b26;
+      color: #cbdcd9;
+      padding: 2rem 0;
+      margin-top: 2rem;
+      border-radius: 2rem 2rem 0 0;
+    }
+
+    @media (max-width: 800px) {
+      .hero-grid {
         grid-template-columns: 1fr;
       }
-
-      header {
-        padding-bottom: 56px;
-      }
-
-      main {
-        margin-top: -26px;
+      .section-title {
+        font-size: 1.5rem;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <nav>
-        <div class="brand">Projeto de Extensão</div>
-        <div class="nav-links">
-          <a href="#sobre">Sobre</a>
-          <a href="#oportunidades">Oportunidades</a>
-          <a href="#comecar">Como começar</a>
-          <a href="#impacto">Impacto</a>
-        </div>
-      </nav>
 
-      <div class="hero">
-        <div>
-          <h1>Geração de renda com tecnologia começa com informação.</h1>
-          <p>
-            Este site foi criado para conscientizar a comunidade sobre oportunidades reais de renda,
-            empreendedorismo e uso prático da tecnologia no dia a dia.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#oportunidades">Ver oportunidades</a>
-            <a class="btn btn-secondary" href="#comecar">Aprender como começar</a>
-          </div>
+<div class="hero-section">
+  <div class="container">
+    <nav>
+      <div class="logo">💡 Extensão CC | ODS 8</div>
+      <div class="nav-links">
+        <a href="#projeto">Projeto</a>
+        <a href="#oportunidades">Oportunidades</a>
+        <a href="#caminhos">Metodologia</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#ods">Impacto local</a>
+      </div>
+    </nav>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="badge-ods">📌 Projeto de Extensão Universitária · 2026.1</span>
+        <h1>Plataforma digital de conscientização:<br> geração de renda + empreendedorismo com tecnologia</h1>
+        <p>Iniciativa acadêmica do curso de Ciência da Computação (RGM 34058613) para promover trabalho decente, autonomia financeira e inclusão produtiva através da tecnologia.</p>
+        <div class="btn-group">
+          <a href="#oportunidades" class="btn btn-primary">Explorar conteúdos</a>
+          <a href="https://diomargoncalves.github.io/ProjetoDeExtensao/" target="_blank" class="btn btn-outline">🔗 Acessar site oficial ↗</a>
         </div>
+      </div>
+      <div class="info-card">
+        <h3>🎯 Informações da ação extensionista</h3>
+        <ul>
+          <li><strong>Público atendido:</strong> 53 pessoas (comunidade local + usuários da internet)</li>
+          <li><strong>Período:</strong> Semestre 2026/1</li>
+          <li><strong>Instituição parceira:</strong> Comunidade digital (Samambaia Sul/DF)</li>
+          <li><strong>ODS principal:</strong> 8 – Trabalho Decente e Crescimento Econômico</li>
+          <li><strong>Meta:</strong> Facilitar acesso à informação sobre renda com tecnologia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
 
-        <div class="hero-card">
-          <h3>Foco do projeto</h3>
-          <ul>
-            <li>Incentivar o empreendedorismo local</li>
-            <li>Apresentar formas simples de gerar renda</li>
-            <li>Mostrar como a tecnologia pode abrir oportunidades</li>
-            <li>Contribuir com o ODS 8</li>
-          </ul>
+<main class="container">
+  <!-- Seção: O PROJETO (detalhado) -->
+  <div class="section" id="projeto">
+    <div class="card-branca">
+      <h2 class="section-title">📋 Sobre a atividade extensionista</h2>
+      <p style="margin-bottom: 1rem; font-size: 1.05rem;">O projeto foi desenvolvido como parte obrigatória das atividades extensionistas do curso de Ciências da Computação, baseado na temática <strong>"Emprego Pleno e Produtivo, Empreendedorismo e Inovação (ODS 8)"</strong>. A partir da criação de um site educativo e informativo, a ação levou conteúdos práticos sobre uso produtivo da internet, pequenos negócios digitais e trabalho autônomo.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin-top: 1rem;">
+        <div><strong>📅 Cronograma:</strong> Planejamento → Desenvolvimento front-end → Produção de conteúdo → Publicação online → Divulgação.</div>
+        <div><strong>🌍 Alcance:</strong> Mais de 53 impactados diretos (acessos, compartilhamentos, orientações informais).</div>
+      </div>
+      <div style="margin-top: 1.5rem; background: #eef4f2; padding: 1rem; border-radius: 1rem;">
+        <p>✔️ <strong>Objetivo geral:</strong> Promover conhecimento sobre geração de renda através da tecnologia, incentivando o empreendedorismo local e o uso consciente da internet.</p>
+        <p>✔️ <strong>Objetivos específicos:</strong> Mostrar formas de monetização digital, facilitar acesso a informações sobre renda extra, estimular a inovação social por meio de ferramentas acessíveis.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPORTUNIDADES REAIS (mais conteúdo) -->
+  <div class="section" id="oportunidades">
+    <div class="card-branca">
+      <h2 class="section-title">💻 Formas de gerar renda com tecnologia (mesmo com conhecimento básico)</h2>
+      <p>Com base em pesquisas e necessidades da comunidade, reunimos oportunidades práticas que exigem mais esforço do que investimento financeiro. O diferencial é usar a tecnologia como aliada.</p>
+      <div class="grid-3">
+        <div class="topic-card">
+          <h3>📱 Assistência e suporte digital</h3>
+          <p>Configuração de redes sociais para pequenos negócios, auxílio em compras online, criação de currículos digitais, suporte remoto para idosos e microempreendedores.</p>
+        </div>
+        <div class="topic-card">
+          <h3>🛍️ Pequeno e-commerce e marketplaces</h3>
+          <p>Venda de produtos locais utilizando WhatsApp Business, Instagram Shopping e plataformas como OLX, Enjoei ou marketplaces gratuitos. Uso de planilhas de controle financeiro.</p>
+        </div>
+        <div class="topic-card">
+          <h3>📝 Produção de conteúdo educativo</h3>
+          <p>Criação de materiais simples (PDFs, vídeos curtos) ensinando tarefas básicas: uso de ferramentas Google, segurança digital, como pesquisar empregos online.</p>
+        </div>
+        <div class="topic-card">
+          <h3>🎨 Design e criação para redes</h3>
+          <p>Utilização de ferramentas gratuitas (Canva, CapCut) para criar artes, vídeos e posts para comércios locais; serviço de social media para pequenos empreendedores.</p>
+        </div>
+        <div class="topic-card">
+          <h3>📚 Tutoria e ensino online</h3>
+          <p>Oferecer aulas de informática básica, uso de planilhas, navegação na internet, pacote office — público de todas as idades.</p>
+        </div>
+        <div class="topic-card">
+          <h3>🔧 Manutenção de dispositivos</h3>
+          <p>Limpeza de software, instalação de aplicativos, backup de dados e otimização de celulares/computadores.</p>
         </div>
       </div>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <div class="container">
-      <section id="sobre" class="panel">
-        <h2 class="section-title">Sobre o projeto</h2>
-        <p class="section-text">
-          Muitas pessoas usam a internet todos os dias, mas nem sempre conhecem as possibilidades de
-          trabalho, capacitação e geração de renda que a tecnologia oferece. A proposta deste projeto é
-          apresentar essas possibilidades de forma simples, direta e acessível.
-        </p>
-      </section>
-
-      <section id="oportunidades" class="panel">
-        <h2 class="section-title">Oportunidades que podem começar no nível básico</h2>
-        <p class="section-text">
-          Nem toda oportunidade exige alto investimento. Em muitos casos, o ponto de partida é aprender,
-          testar e oferecer um serviço útil.
-        </p>
-
-        <div class="grid">
-          <div class="card">
-            <h3>Assistência técnica</h3>
-            <p>Consertos simples, manutenção de celulares e suporte a dispositivos podem se tornar fonte de renda local.</p>
-          </div>
-          <div class="card">
-            <h3>Serviços digitais</h3>
-            <p>Criação de artes, digitação, social media, cadastro de produtos, atendimento online e suporte remoto.</p>
-          </div>
-          <div class="card">
-            <h3>Pequenos negócios</h3>
-            <p>Venda de produtos, divulgação local, prestação de serviços e presença digital para empreendimentos da comunidade.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="comecar" class="panel highlight">
-        <h2 class="section-title">Como começar</h2>
-        <p class="section-text">
-          O caminho mais eficiente costuma ser simples: aprender uma habilidade, praticar, montar uma presença online e oferecer valor real.
-        </p>
-
-        <div class="steps">
-          <div class="step">
-            <span>1</span>
-            <strong>Escolha uma área</strong>
-            <p>Defina um serviço ou habilidade com utilidade prática.</p>
-          </div>
-          <div class="step">
-            <span>2</span>
-            <strong>Aprenda o básico</strong>
-            <p>Use cursos, vídeos, prática e pesquisa para ganhar base.</p>
-          </div>
-          <div class="step">
-            <span>3</span>
-            <strong>Divulgue</strong>
-            <p>Crie redes sociais, portfólio simples ou página de apresentação.</p>
-          </div>
-          <div class="step">
-            <span>4</span>
-            <strong>Atenda bem</strong>
-            <p>Qualidade, confiança e constância geram crescimento.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2 class="section-title">Temas de conscientização</h2>
-        <div class="topics">
-          <div class="card">
-            <h3>Uso produtivo da internet</h3>
-            <ul>
-              <li>Pesquisar oportunidades reais</li>
-              <li>Aprender novas habilidades</li>
-              <li>Divulgar serviços com responsabilidade</li>
-              <li>Evitar promessas irreais de dinheiro fácil</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Empreendedorismo responsável</h3>
-            <ul>
-              <li>Começar pequeno e validar demanda</li>
-              <li>Organizar custos e ganhos</li>
-              <li>Atender uma necessidade real</li>
-              <li>Buscar melhoria contínua</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="impacto" class="panel">
-        <h2 class="section-title">Impacto social</h2>
-        <p class="section-text">
-          A proposta está ligada ao ODS 8 — Trabalho Decente e Crescimento Econômico — ao incentivar autonomia,
-          empreendedorismo, acesso à informação e desenvolvimento local por meio da tecnologia.
-        </p>
-      </section>
+  <!-- METODOLOGIA E ETAPAS (detalhamento acadêmico) -->
+  <div class="section" id="caminhos">
+    <div class="card-branca">
+      <h2 class="section-title">🧭 Metodologia aplicada: da idealização à entrega</h2>
+      <p>A ação seguiu etapas claras que aliam extensão universitária e desenvolvimento tecnológico comunitário.</p>
+      <div class="steps-row">
+        <div class="step-item"><div class="step-num">1</div> <strong>Diagnóstico local</strong><br>Identificação das principais dúvidas sobre renda e tecnologia na região de Samambaia Sul/DF.</div>
+        <div class="step-item"><div class="step-num">2</div> <strong>Criação do site</strong><br>Desenvolvimento de plataforma responsiva com HTML/CSS e publicação via GitHub Pages.</div>
+        <div class="step-item"><div class="step-num">3</div> <strong>Conteúdo direcionado</strong><br>Textos objetivos sobre empreendedorismo, oportunidades e boas práticas digitais.</div>
+        <div class="step-item"><div class="step-num">4</div> <strong>Divulgação e acompanhamento</strong><br>Compartilhamento em grupos comunitários e mensuração de alcance (53 pessoas impactadas).</div>
+      </div>
+      <div style="margin-top: 1.8rem; background: #e9f3f0; border-radius: 1rem; padding: 1rem;">
+        <p><strong>🔄 Justificativa social:</strong> A falta de informação sobre como transformar tempo e habilidades em renda usando a internet é uma barreira real. O projeto entrega um primeiro passo acessível e direto, respeitando a realidade da comunidade.</p>
+      </div>
     </div>
-  </main>
+  </div>
 
-  <footer>
-    <div class="container">
-      Projeto extensionista desenvolvido para conscientização sobre geração de renda, empreendedorismo e uso da tecnologia.
+  <!-- RESULTADOS ALCANÇADOS E AUTOAVALIAÇÃO (mais robusto) -->
+  <div class="section" id="resultados">
+    <div class="card-branca">
+      <h2 class="section-title">📊 Resultados alcançados & impacto na formação profissional</h2>
+      <div class="dados-impacto">
+        <div class="dado"><div class="numero">53+</div> <span>pessoas atendidas diretamente</span></div>
+        <div class="dado"><div class="numero">100%</div> <span>conteúdo gratuito e aberto</span></div>
+        <div class="dado"><div class="numero">ODS 8</div> <span>trabalho decente e crescimento</span></div>
+      </div>
+      <p><strong>✅ Contribuição para a comunidade:</strong> Os moradores tiveram acesso organizado a ideias de geração de renda, dicas de ferramentas digitais e motivação para empreender. Muitos relataram que desconheciam a possibilidade de oferecer serviços simples como assistência em redes sociais. O site continua disponível como repositório informativo.</p>
+      <p><strong>🎓 Impacto na formação acadêmica e cidadã:</strong> O desenvolvimento do projeto permitiu aplicar conhecimentos de programação web, arquitetura da informação e extensão comunitária. Além disso, desenvolveu habilidades de comunicação, escuta ativa e capacidade de traduzir conceitos técnicos para o público leigo. A experiência reforçou o compromisso social da computação.</p>
+      <div style="margin-top: 1rem; border-top: 1px solid #cbe4df; padding-top: 1rem;">
+        <p><strong>📌 Autoavaliação do extensionista:</strong> A principal dificuldade foi organizar o conteúdo de forma a não sobrecarregar os visitantes com informações técnicas. A solução foi priorizar clareza e exemplos práticos. Como melhoria, planeja-se ampliar o site com vídeos explicativos e atingir mais de 150 pessoas no próximo ciclo. O projeto foi concluído com sucesso e superou a expectativa de engajamento local.</p>
+      </div>
     </div>
-  </footer>
+  </div>
+
+  <!-- ODS E DADOS COMPLEMENTARES (tabela e evidências) -->
+  <div class="section" id="ods">
+    <div class="card-branca">
+      <h2 class="section-title">🌱 Alinhamento com os ODS e indicadores de extensão</h2>
+      <p>O projeto está diretamente ligado ao <strong>ODS 8 (Trabalho Decente e Crescimento Econômico)</strong>, metas 8.3 (promover políticas de empreendedorismo) e 8.5 (emprego produtivo para todos). Também dialoga com o ODS 4 (Educação de qualidade) ao promover letramento digital.</p>
+      <div class="tabela-container">
+        <table>
+          <thead>
+            <tr><th>Área temática (Edital)</th><th>Ação desenvolvida</th><th>Evidência</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Emprego Pleno, Empreendedorismo e Inovação (ODS 8)</td><td>Criação de site educativo com oportunidades de renda e tecnologia</td><td>Site publicado: diomargoncalves.github.io/ProjetoDeExtensao</td></tr>
+            <tr><td>Inclusão Econômica e Acesso a Serviços Financeiros</td><td>Orientação sobre pequenos negócios e uso de ferramentas digitais gratuitas</td><td>Conteúdos sobre finanças básicas e marketing digital acessível</td></tr>
+            <tr><td>Capacitação para jovens e adultos vulneráveis</td><td>Conteúdo direcionado para iniciantes sem experiência prévia</td><td>Relato da comunidade e 53 pessoas impactadas</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="background-color: #f2faf8; padding: 1rem; border-radius: 1rem;">
+        <p>🔗 <strong>Link do projeto oficial:</strong> <a href="https://diomargoncalves.github.io/ProjetoDeExtensao/" target="_blank" style="color:#146b62; font-weight: bold;">https://diomargoncalves.github.io/ProjetoDeExtensao/</a> — disponível para consulta e compartilhamento.</p>
+        <p>📁 <strong>Anexo extensionista:</strong> Relatório de Entrega de Atividades Extensionistas assinado em 13/04/2026, contemplando todas as etapas e validação da instituição de ensino.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Depoimento simbólico / resumo da ação -->
+  <div class="section">
+    <div class="card-branca" style="background: #e9f4f1;">
+      <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
+        <div style="flex:2">
+          <h3 style="font-size: 1.4rem; color:#0f766e;">“A tecnologia é uma ponte, não um obstáculo.”</h3>
+          <p>Este projeto de extensão mostrou que com informação correta, pessoas comuns podem encontrar meios de renda extra, pequenos negócios ou até mesmo uma nova profissão. A universidade cumpre seu papel ao conectar conhecimento científico e transformação social.</p>
+          <p style="margin-top: 0.5rem;"><strong>Diomar Gonçalves da Silva Neto</strong> — acadêmico de Ciência da Computação, RGM 34058613.</p>
+        </div>
+        <div style="flex:1; text-align: center;">
+          <span style="font-size: 3rem;">💼🌐</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;">
+      <div>© 2026 Projeto de Extensão — Ciência da Computação | Campus Samambaia Sul 2</div>
+      <div>📧 Extensão alinhada aos ODS · Atividade semestral 2026/1</div>
+    </div>
+    <div style="margin-top: 1rem; font-size: 0.85rem;">Relatório assinado e aprovado, comunidade atendida: 53 pessoas. Transformação local através do conhecimento digital.</div>
+  </div>
+</footer>
 </body>
 </html>
