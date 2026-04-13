@@ -1,295 +1,399 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
-    <link rel="manifest" href="assets/site.webmanifest">
-    <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
-    <title>Orientação sobre Descarte de Resíduos Eletrônicos</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(135deg, #f4f4f4 0%, #e0f7fa 100%);
-            color: #333;
-            line-height: 1.6;
-            word-wrap: break-word; /* Quebra de texto em palavras longas */
-        }
-        header {
-            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
-            color: white;
-            text-align: center;
-            padding: 40px 20px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-        header h1 {
-            margin: 0;
-            font-size: 2.5em;
-        }
-        section {
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
-        section:hover {
-            transform: translateY(-5px);
-        }
-        h2 {
-            color: #4CAF50;
-            border-bottom: 3px solid #4CAF50;
-            padding-bottom: 10px;
-            font-size: 1.5em; /* Ajustável */
-        }
-        ul, ol {
-            margin-left: 20px;
-        }
-        button {
-            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            cursor: pointer;
-            border-radius: 8px;
-            font-size: 1em;
-            transition: background 0.3s ease;
-            min-height: 44px; /* Acessibilidade para toque */
-        }
-        button:hover {
-            background: linear-gradient(135deg, #45a049 0%, #4CAF50 100%);
-        }
-        .hidden {
-            display: none;
-        }
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        #map {
-            width: 100%;
-            height: 400px;
-            border: none;
-            border-radius: 8px;
-        }
-        #back-to-top {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
-            color: white;
-            border: none;
-            padding: 0; /* Removido padding para controle exato */
-            border-radius: 50%;
-            cursor: pointer;
-            display: none;
-            width: 50px; /* Largura fixa */
-            height: 50px; /* Altura fixa para círculo perfeito */
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Sombra leve */
-            transition: all 0.3s ease; /* Transição suave */
-            font-size: 1.2em; /* Ícone maior */
-            display: flex; /* Centraliza o ícone */
-            align-items: center;
-            justify-content: center;
-        }
-        #back-to-top::before {
-            content: "↑"; /* Ícone de seta */
-            display: block;
-            text-align: center;
-        }
-        #back-to-top:hover {
-            transform: scale(1.1); /* Efeito de escala */
-            box-shadow: 0 6px 12px rgba(0,0,0,0.3); /* Sombra maior no hover */
-            background: linear-gradient(135deg, #45a049 0%, #4CAF50 100%);
-        }
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #333;
-            color: white;
-        }
-        footer a {
-            color: #4CAF50;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geração de Renda com Tecnologia</title>
+  <meta name="description" content="Site de conscientização sobre geração de renda, empreendedorismo e uso da tecnologia para desenvolvimento profissional." />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --border: #dbe4ee;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+      --max: 1100px;
+    }
 
-        /* Responsividade */
-        @media (max-width: 1200px) {
-            section {
-                max-width: 95%; /* Mais espaço em telas grandes */
-            }
-        }
-        @media (max-width: 768px) {
-            header {
-                padding: 30px 15px;
-            }
-            header h1 {
-                font-size: 2em;
-            }
-            section {
-                margin: 20px auto;
-                padding: 20px;
-                max-width: 100%; /* 100% em tablets */
-            }
-            h2 {
-                font-size: 1.3em;
-            }
-            #map {
-                height: 300px;
-            }
-            button {
-                padding: 15px 20px; /* Maior para toque */
-            }
-        }
-        @media (max-width: 480px) {
-            header {
-                padding: 20px 10px;
-            }
-            header h1 {
-                font-size: 1.8em;
-            }
-            section {
-                margin: 15px auto;
-                padding: 15px;
-                border-radius: 8px; /* Menor para mobile */
-            }
-            h2 {
-                font-size: 1.2em;
-            }
-            ul, ol {
-                margin-left: 15px;
-            }
-            #map {
-                height: 250px; /* Menor altura para evitar scroll */
-            }
-            button {
-                width: 100%; /* Botão full-width em mobile */
-                padding: 15px;
-            }
-            #back-to-top {
-                bottom: 10px;
-                right: 10px;
-                width: 44px; /* Menor em mobile, mas circular */
-                height: 44px;
-                font-size: 1em; /* Ícone menor */
-            }
-            footer {
-                padding: 15px;
-                font-size: 0.9em;
-            }
-        }
-    </style>
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #134e4a, #0f766e);
+      color: #fff;
+      padding: 24px 0 72px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      padding-top: 56px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin: 0 0 24px;
+      color: rgba(255,255,255,0.9);
+      max-width: 680px;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.45);
+      color: #fff;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card h3 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+
+    .hero-card ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    main {
+      margin-top: -42px;
+      padding-bottom: 48px;
+    }
+
+    section {
+      margin-bottom: 24px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 1.65rem;
+    }
+
+    .section-text {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.08rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .step {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step span {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .highlight {
+      background: linear-gradient(135deg, #ecfeff, #f0fdf4);
+      border: 1px solid #c7f0eb;
+    }
+
+    .topics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .topics ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 30px 0 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid,
+      .steps,
+      .topics {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding-bottom: 56px;
+      }
+
+      main {
+        margin-top: -26px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>Orientação sobre Descarte de Resíduos Eletrônicos</h1>
-        <p>Descubra como dar o destino certo aos seus aparelhos eletrônicos e contribuir para um futuro mais limpo e sustentável.</p>
-    </header>
-
-    <section id="intro" class="fade-in">
-        <h2>O que são Resíduos Eletrônicos?</h2>
-        <p>Os resíduos eletrônicos, ou e-waste, são equipamentos como celulares, computadores, televisores, pilhas, cabos e outros aparelhos que não usamos mais.<br>
-        Esses itens contêm metais e substâncias tóxicas, como chumbo, mercúrio e cádmio, que podem poluir o solo e a água se forem descartados incorretamente.<br>
-        🌍 Segundo a ONU, o mundo produz cerca de 50 milhões de toneladas de lixo eletrônico por ano — e apenas uma pequena parte é reciclada corretamente.</p>
-    </section>
-
-    <section id="why" class="fade-in">
-        <h2>Por que Descartar Corretamente?</h2>
-        <p>O descarte correto traz benefícios para todos:</p>
-        <ul>
-            <li>🌱 Protege o meio ambiente: evita a contaminação do solo e da água.</li>
-            <li>🔁 Permite a reciclagem de materiais valiosos: como ouro, cobre e alumínio.</li>
-            <li>⚖️ Cumpre a legislação brasileira: conforme a Política Nacional de Resíduos Sólidos (PNRS).</li>
-            <li>❤️ Cuida da saúde pública: reduz o contato com substâncias perigosas.</li>
-        </ul>
-    </section>
-
-    <section id="how" class="fade-in">
-        <h2>Como Descartar Resíduos Eletrônicos?</h2>
-        <p>Veja como você pode contribuir de forma prática:</p>
-        <ol>
-            <li><strong>Separe os aparelônicos:</strong> separe eletrônicos, cabos e baterias.</li>
-            <li><strong>Apague seus dados:</strong> antes de doar ou descartar, limpe as informações pessoais (use programas como DBAN ou as opções de restauração de fábrica).</li>
-            <li><strong>Procure um ponto de coleta:</strong> veja no mapa os locais próximos à sua região.</li>
-            <li><strong>Evite o lixo comum:</strong> nunca jogue aparelhos eletrônicos no lixo doméstico.</li>
-        </ol>
-        <button onclick="toggleSection('tips')">Dicas Práticas</button>
-        <div id="tips" class="hidden">
-            <h3>Dicas Extras</h3>
-            <ul>
-                <li>💡 Se o aparelho ainda funciona, doe para alguém que possa aproveitar.</li>
-                <li>Muitas empresas (como Dell, Samsung e Apple) têm programas de logística reversa.</li>
-                <li>Você também pode buscar o Programa Nacional de Logística Reversa ou os pontos da ABREE (Associação Brasileira de Reciclagem de Eletroeletrônicos).</li>
-            </ul>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">Projeto de Extensão</div>
+        <div class="nav-links">
+          <a href="#sobre">Sobre</a>
+          <a href="#oportunidades">Oportunidades</a>
+          <a href="#comecar">Como começar</a>
+          <a href="#impacto">Impacto</a>
         </div>
-    </section>
+      </nav>
 
-    <section id="map-section" class="fade-in">
-        <h2>Locais de Descarte Próximos</h2>
-        <p>Explore os pontos de coleta mais próximos e contribua com o descarte responsável dos resíduos eletrônicos em sua cidade.<br>
-        Use o mapa abaixo para encontrar pontos de coleta de e descarte correto de Eletrônicos em Goiás. Marcadores incluem centros em Goiânia, Trindade e Santa Bárbara de Goiás.</p>
-        <iframe id="map" src="https://www.google.com/maps/d/embed?mid=1XgWGdiVM_Bgz--_e6vAYFhBh70frc-Q&usp=sharing" allowfullscreen="" loading="lazy"></iframe>
-        <p><small>Nota: Este mapa personalizado mostra pontos de coleta específicos. Se precisar editar, acesse o link original no Google My Maps.</small></p>
-    </section>
+      <div class="hero">
+        <div>
+          <h1>Geração de renda com tecnologia começa com informação.</h1>
+          <p>
+            Este site foi criado para conscientizar a comunidade sobre oportunidades reais de renda,
+            empreendedorismo e uso prático da tecnologia no dia a dia.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#oportunidades">Ver oportunidades</a>
+            <a class="btn btn-secondary" href="#comecar">Aprender como começar</a>
+          </div>
+        </div>
 
-    <section id="faq" class="fade-in">
-        <h2>FAQ - Perguntas Frequentes</h2>
-        <details>
-            <summary>Onde descartar pilhas e baterias antigas?</summary>
-            <p>Leve a pontos de coleta específicos para baterias, pois elas são tóxicas.</p>
-        </details>
-        <details>
-            <summary>Posso vender ou doar meus eletrônicos usados?</summary>
-            <p>Sim, em sites como OLX ou diretamente para lojas, mas certifique-se de limpar os dados.</p>
-        </details>
-    </section>
+        <div class="hero-card">
+          <h3>Foco do projeto</h3>
+          <ul>
+            <li>Incentivar o empreendedorismo local</li>
+            <li>Apresentar formas simples de gerar renda</li>
+            <li>Mostrar como a tecnologia pode abrir oportunidades</li>
+            <li>Contribuir com o ODS 8</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
 
-    <button id="back-to-top" onclick="scrollToTop()"></button>
+  <main>
+    <div class="container">
+      <section id="sobre" class="panel">
+        <h2 class="section-title">Sobre o projeto</h2>
+        <p class="section-text">
+          Muitas pessoas usam a internet todos os dias, mas nem sempre conhecem as possibilidades de
+          trabalho, capacitação e geração de renda que a tecnologia oferece. A proposta deste projeto é
+          apresentar essas possibilidades de forma simples, direta e acessível.
+        </p>
+      </section>
 
-    <footer>
-        <p>Desenvolvido como parte do projeto de extensão Tecnologia para Todos — promovendo inclusão digital e sustentabilidade.<br>
-        Saiba mais em: <a href="https://www.abree.org.br/" style="color: #4CAF50;">ABREE</a></p>
-    </footer>
+      <section id="oportunidades" class="panel">
+        <h2 class="section-title">Oportunidades que podem começar no nível básico</h2>
+        <p class="section-text">
+          Nem toda oportunidade exige alto investimento. Em muitos casos, o ponto de partida é aprender,
+          testar e oferecer um serviço útil.
+        </p>
 
-    <script>
-        // Toggle seções
-        function toggleSection(id) {
-            const element = document.getElementById(id);
-            element.classList.toggle('hidden');
-        }
+        <div class="grid">
+          <div class="card">
+            <h3>Assistência técnica</h3>
+            <p>Consertos simples, manutenção de celulares e suporte a dispositivos podem se tornar fonte de renda local.</p>
+          </div>
+          <div class="card">
+            <h3>Serviços digitais</h3>
+            <p>Criação de artes, digitação, social media, cadastro de produtos, atendimento online e suporte remoto.</p>
+          </div>
+          <div class="card">
+            <h3>Pequenos negócios</h3>
+            <p>Venda de produtos, divulgação local, prestação de serviços e presença digital para empreendimentos da comunidade.</p>
+          </div>
+        </div>
+      </section>
 
-        // Animações de fade-in ao rolar
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        });
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      <section id="comecar" class="panel highlight">
+        <h2 class="section-title">Como começar</h2>
+        <p class="section-text">
+          O caminho mais eficiente costuma ser simples: aprender uma habilidade, praticar, montar uma presença online e oferecer valor real.
+        </p>
 
-        // Botão voltar ao topo
-        window.onscroll = function() {
-            const btn = document.getElementById('back-to-top');
-            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
-                btn.style.display = 'block';
-            } else {
-                btn.style.display = 'none';
-            }
-        };
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    </script>
+        <div class="steps">
+          <div class="step">
+            <span>1</span>
+            <strong>Escolha uma área</strong>
+            <p>Defina um serviço ou habilidade com utilidade prática.</p>
+          </div>
+          <div class="step">
+            <span>2</span>
+            <strong>Aprenda o básico</strong>
+            <p>Use cursos, vídeos, prática e pesquisa para ganhar base.</p>
+          </div>
+          <div class="step">
+            <span>3</span>
+            <strong>Divulgue</strong>
+            <p>Crie redes sociais, portfólio simples ou página de apresentação.</p>
+          </div>
+          <div class="step">
+            <span>4</span>
+            <strong>Atenda bem</strong>
+            <p>Qualidade, confiança e constância geram crescimento.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">Temas de conscientização</h2>
+        <div class="topics">
+          <div class="card">
+            <h3>Uso produtivo da internet</h3>
+            <ul>
+              <li>Pesquisar oportunidades reais</li>
+              <li>Aprender novas habilidades</li>
+              <li>Divulgar serviços com responsabilidade</li>
+              <li>Evitar promessas irreais de dinheiro fácil</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Empreendedorismo responsável</h3>
+            <ul>
+              <li>Começar pequeno e validar demanda</li>
+              <li>Organizar custos e ganhos</li>
+              <li>Atender uma necessidade real</li>
+              <li>Buscar melhoria contínua</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="impacto" class="panel">
+        <h2 class="section-title">Impacto social</h2>
+        <p class="section-text">
+          A proposta está ligada ao ODS 8 — Trabalho Decente e Crescimento Econômico — ao incentivar autonomia,
+          empreendedorismo, acesso à informação e desenvolvimento local por meio da tecnologia.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Projeto extensionista desenvolvido para conscientização sobre geração de renda, empreendedorismo e uso da tecnologia.
+    </div>
+  </footer>
 </body>
 </html>
